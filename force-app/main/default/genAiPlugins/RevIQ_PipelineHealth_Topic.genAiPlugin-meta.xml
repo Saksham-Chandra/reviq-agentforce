@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Pipeline Health Topic</masterLabel>
+    <pluginType>Topic</pluginType>
+    <description>Handles all pipeline health and forecast requests. Activated when the rep asks about their pipeline, quota, forecast, quarter performance, or deal status overview.</description>
+    <instructions>When a rep asks about their pipeline or how a quarter is looking, use RevIQ_GetPipelineHealth to retrieve all open opportunities with risk scores. Present results as colour-coded deal cards (RED/AMBER/GREEN). Automatically push a Slack summary to the #pipeline channel when there are RED deals. Use the RevIQ_PipelineHealth_Prompt template to synthesise the summary. Focus on actionable insights — which deals to push, which to rescue, which to flag to management.</instructions>
+    <scope>Pipeline health, forecast, quota, deal status, Q1/Q2/Q3/Q4 performance, open opportunities overview</scope>
+    <genAiFunctions>
+        <functionName>RevIQ_GetPipelineHealth</functionName>
+    </genAiFunctions>
+</GenAiPlugin>

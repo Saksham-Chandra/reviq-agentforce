@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Get Gemini Notes</masterLabel>
+    <description>Retrieves Google Meet AI-generated meeting notes and transcript excerpts for a specific account. Returns AI summary, action items, and relevant transcript moments.</description>
+</GenAiFunction>

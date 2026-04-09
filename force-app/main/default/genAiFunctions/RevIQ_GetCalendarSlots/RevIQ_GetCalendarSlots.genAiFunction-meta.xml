@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Get Calendar Slots</masterLabel>
+    <description>Checks Google Calendar for the rep's available meeting slots in the next 7 days and returns 3 suggested time options with duration.</description>
+</GenAiFunction>

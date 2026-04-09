@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="RevIQ Integration Settings" icon-name="utility:settings">
+        <template if:true={isLoading}>
+            <div class="reviq-admin__loading">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+        <template if:false={isLoading}>
+            <div class="reviq-admin__grid">
+                <template for:each={integrations} for:item="integration">
+                    <div key={integration.developerName} class={integration.cardClass}>
+                        <div class="reviq-admin__row">
+                            <div>
+                                <p class="reviq-admin__label">{integration.label}</p>
+                                <p class="reviq-admin__cred">{integration.namedCredentialName}</p>
+                                <template if:true={integration.circuitOpen}>
+                                    <p class="reviq-admin__circuit-open">Circuit open ({integration.failureCount} failures)</p>
+                                </template>
+                            </div>
+                            <lightning-input
+                                type="toggle"
+                                label="Enabled"
+                                checked={integration.isEnabled}
+                                data-name={integration.developerName}
+                                onchange={handleToggle}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>

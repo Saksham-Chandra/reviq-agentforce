@@ -1,0 +1,19 @@
+.reviq-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+}
+.reviq-quick-btn {
+    padding: 6px 12px;
+    border: 1px solid #1B96FF;
+    border-radius: 16px;
+    background: #FFFFFF;
+    color: #1B96FF;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+.reviq-quick-btn:hover { background: #1B96FF; color: #FFFFFF; }

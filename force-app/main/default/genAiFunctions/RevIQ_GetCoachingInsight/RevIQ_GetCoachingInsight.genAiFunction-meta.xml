@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Get Coaching Insight</masterLabel>
+    <description>Pulls meeting transcript from Gemini Notes, matches it against Salesforce Knowledge playbooks, and generates transcript-grounded sales coaching for a specific topic.</description>
+</GenAiFunction>

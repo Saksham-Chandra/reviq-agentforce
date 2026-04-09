@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Get Account Snapshot</masterLabel>
+    <description>Retrieves a complete Account 360 view from Salesforce including contacts, opportunities, cases, and activity history for meeting preparation.</description>
+</GenAiFunction>

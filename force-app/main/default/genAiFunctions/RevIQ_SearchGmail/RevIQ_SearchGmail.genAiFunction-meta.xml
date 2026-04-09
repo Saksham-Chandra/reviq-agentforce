@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Search Gmail</masterLabel>
+    <description>Searches Gmail for email threads with a specific domain or keyword. Returns subject, snippet, sender, and date for the most recent threads. Uses per-user OAuth via RevIQ_Gmail Named Credential.</description>
+</GenAiFunction>

@@ -1,0 +1,14 @@
+.reviq-admin__loading { padding: 24px; text-align: center; }
+.reviq-admin__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+.reviq-admin__card {
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #FFFFFF;
+}
+.reviq-admin__card--disabled { background: #F5F5F5; opacity: 0.7; }
+.reviq-admin__card--error { border-color: #C23934; background: #FFF5F5; }
+.reviq-admin__row { display: flex; justify-content: space-between; align-items: center; }
+.reviq-admin__label { font-weight: 700; font-size: 14px; color: #032D60; margin: 0 0 2px; }
+.reviq-admin__cred { font-size: 11px; color: #888; margin: 0; font-family: monospace; }
+.reviq-admin__circuit-open { font-size: 11px; color: #C23934; font-weight: 600; margin: 4px 0 0; }

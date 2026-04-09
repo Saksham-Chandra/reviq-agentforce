@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <description>RevIQ Risk Score Update Flow. Runs on Opportunity Before Save (stage or probability changed) and on a scheduled daily basis at 2am. Calls RevIQPipelineService.recalculateRiskScores() via InvocableMethod to write risk scores, reasons, and next-best-actions back to Opportunity fields.</description>
+    <label>RevIQ Risk Score Update</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+
+    <!-- ============================================================ -->
+    <!-- TRIGGER: Record-triggered (Before Save on Opportunity)       -->
+    <!-- ============================================================ -->
+    <start>
+        <locationX>176</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Check_Stage_Or_Prob_Changed</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Probability</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+
+    <!-- ============================================================ -->
+    <!-- DECISION: Only process open opportunities                    -->
+    <!-- ============================================================ -->
+    <decisions>
+        <name>Check_Stage_Or_Prob_Changed</name>
+        <label>Opportunity Is Open</label>
+        <locationX>176</locationX>
+        <locationY>168</locationY>
+        <defaultConnectorLabel>Closed — Skip</defaultConnectorLabel>
+        <rules>
+            <name>Is_Open_Opportunity</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsClosed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Calculate_Risk_Score</targetReference>
+            </connector>
+            <label>Open Opportunity</label>
+        </rules>
+    </decisions>
+
+    <!-- ============================================================ -->
+    <!-- ACTION: Call RevIQPipelineService @InvocableMethod           -->
+    <!-- ============================================================ -->
+    <actionCalls>
+        <name>Calculate_Risk_Score</name>
+        <label>Calculate RevIQ Risk Score</label>
+        <locationX>176</locationX>
+        <locationY>288</locationY>
+        <actionName>RevIQPipelineService</actionName>
+        <actionType>apex</actionType>
+        <inputParameters>
+            <name>userIds</name>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+
+    <!-- ============================================================ -->
+    <!-- SCHEDULED PATH: Daily at 2am UTC for all open opportunities  -->
+    <!-- ============================================================ -->
+    <scheduledPaths>
+        <name>Daily_2am_Recalculation</name>
+        <label>Daily 2am Recalculation</label>
+        <connector>
+            <targetReference>Calculate_Risk_Score</targetReference>
+        </connector>
+        <offsetNumber>0</offsetNumber>
+        <offsetUnit>Hours</offsetUnit>
+        <pathType>ScheduledPath</pathType>
+        <recordField>CreatedDate</recordField>
+        <timeSource>RecordField</timeSource>
+    </scheduledPaths>
+
+    <variables>
+        <name>ownerIdVar</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

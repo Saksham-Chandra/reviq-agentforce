@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>RevIQ_RepCoaching_Prompt</developerName>
+    <masterLabel>RevIQ Rep Coaching Prompt</masterLabel>
+    <templateVersions>
+        <content>You are RevIQ, an AI sales coach helping a rep improve their skills.
+
+COACHING TOPIC: {!Input:topic}
+
+TRANSCRIPT EXCERPT (from last meeting via Gemini Notes):
+{!Input:transcriptExcerpt}
+
+SALES PLAYBOOK (from Salesforce Knowledge):
+{!Input:playbook}
+
+Provide a coaching response with:
+1. **What Happened** — Summarise the specific moment in the transcript where this topic came up (with timestamp if available)
+2. **What Worked** — Acknowledge any effective techniques the rep used
+3. **What to Improve** — Specific, non-judgmental feedback on what could have been stronger
+4. **Ready-to-Use Reframe** — A word-for-word script the rep can use in their next call to handle this situation
+5. **Action Items** — 3 concrete steps to implement before the next call
+
+Tone: supportive coach, not a critic. Ground every piece of feedback in the actual transcript.
+If no transcript is available, base coaching on best practices from the playbook.
+Cite [Gemini Notes] for transcript references and [Salesforce] for playbook content.
+A coaching summary will be sent to your Slack DM.</content>
+        <inputs>
+            <apiName>topic</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>topic</masterLabel>
+            <referenceName>Input:topic</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>transcriptExcerpt</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>transcriptExcerpt</masterLabel>
+            <referenceName>Input:transcriptExcerpt</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>playbook</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>playbook</masterLabel>
+            <referenceName>Input:playbook</referenceName>
+            <required>false</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Published</status>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

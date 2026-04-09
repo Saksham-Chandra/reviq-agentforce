@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Revenue Intelligence Copilot</masterLabel>
+    <description>RevIQ is an AI-powered revenue intelligence copilot for B2B sales teams. It gives sales reps a unified AI assistant for meeting preparation, pipeline health, deal risk detection, and rep coaching — all within Salesforce, with live data from Gmail, Google Calendar, Gemini Notes, Slack, and LinkedIn/PDL.</description>
+    <agentType>EinsteinCopilot</agentType>
+    <plannerType>ReAct</plannerType>
+    <genAiPlugins>
+        <pluginName>RevIQ_MeetingPrep_Topic</pluginName>
+    </genAiPlugins>
+    <genAiPlugins>
+        <pluginName>RevIQ_PipelineHealth_Topic</pluginName>
+    </genAiPlugins>
+    <genAiPlugins>
+        <pluginName>RevIQ_DealRisk_Topic</pluginName>
+    </genAiPlugins>
+    <genAiPlugins>
+        <pluginName>RevIQ_RepCoaching_Topic</pluginName>
+    </genAiPlugins>
+</GenAiPlannerBundle>

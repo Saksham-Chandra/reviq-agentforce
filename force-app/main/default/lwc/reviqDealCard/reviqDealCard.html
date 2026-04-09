@@ -1,0 +1,41 @@
+<template>
+    <div class={cardClass}>
+        <div class="reviq-deal__header">
+            <div class="reviq-deal__name">{deal.name}</div>
+            <c-reviq-risk-badge tier={deal.riskTier}></c-reviq-risk-badge>
+        </div>
+        <div class="reviq-deal__meta">
+            <span class="reviq-deal__amount">{formattedAmount}</span>
+            <span class="reviq-deal__sep">·</span>
+            <span>{deal.stage}</span>
+            <span class="reviq-deal__sep">·</span>
+            <span>Close {formattedCloseDate}</span>
+        </div>
+        <div class="reviq-deal__prob-bar-wrap">
+            <div class="reviq-deal__prob-bar" style={probBarStyle}></div>
+        </div>
+        <p class="reviq-deal__prob-label">{deal.probability}% win probability</p>
+        <template if:true={deal.riskReason}>
+            <p class="reviq-deal__reason">{deal.riskReason}</p>
+        </template>
+        <template if:true={deal.nextBestAction}>
+            <p class="reviq-deal__action">Next: {deal.nextBestAction}</p>
+        </template>
+        <div class="reviq-deal__footer">
+            <lightning-button
+                label="View Deal"
+                variant="base"
+                onclick={handleViewDeal}
+                class="reviq-deal__btn">
+            </lightning-button>
+            <template if:true={showRescueEmail}>
+                <lightning-button
+                    label="Draft Rescue Email"
+                    variant="base"
+                    onclick={handleDraftEmail}
+                    class="reviq-deal__btn reviq-deal__btn--warn">
+                </lightning-button>
+            </template>
+        </div>
+    </div>
+</template>

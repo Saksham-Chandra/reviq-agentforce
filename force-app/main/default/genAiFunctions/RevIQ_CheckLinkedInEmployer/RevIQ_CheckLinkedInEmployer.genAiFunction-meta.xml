@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Check LinkedIn Employer</masterLabel>
+    <description>Uses People Data Labs API to check if a deal champion contact has changed employer since they were added to Salesforce. Returns current employer, previous employer, and a change flag.</description>
+</GenAiFunction>

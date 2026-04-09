@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Rep Coaching Topic</masterLabel>
+    <pluginType>Topic</pluginType>
+    <description>Handles sales coaching requests. Activated when the rep asks how to handle an objection, requests coaching on a skill, or wants help with a specific sales situation.</description>
+    <instructions>When a rep asks for coaching (e.g. "how do I handle a pricing objection?"), identify the coaching topic from their message. Use RevIQ_GetGeminiNotes to pull the transcript from their last relevant meeting. Use RevIQ_GetCoachingInsight to combine the transcript with playbook knowledge and generate specific, grounded coaching. Use RevIQ_RepCoaching_Prompt to structure the output. Always include a ready-to-use reframe script. Post a coaching summary to the rep's Slack DM and log the session in Salesforce.</instructions>
+    <scope>Sales coaching, objection handling, pricing objection, competition objection, procurement, champion change response, call debrief, skill improvement</scope>
+    <genAiFunctions>
+        <functionName>RevIQ_GetCoachingInsight</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_GetGeminiNotes</functionName>
+    </genAiFunctions>
+</GenAiPlugin>

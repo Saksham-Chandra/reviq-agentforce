@@ -1,0 +1,12 @@
+.reviq-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.reviq-badge--red { background: #FDECEA; color: #C23934; border: 1px solid #C23934; }
+.reviq-badge--amber { background: #FEF3E2; color: #A86403; border: 1px solid #E8A201; }
+.reviq-badge--green { background: #EBF5E5; color: #2E7D32; border: 1px solid #4CAF50; }

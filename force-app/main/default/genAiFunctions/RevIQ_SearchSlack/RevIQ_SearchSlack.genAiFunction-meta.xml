@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Search Slack</masterLabel>
+    <description>Searches Slack messages for internal team context about a specific account or topic. Returns matching messages with channel, user, and timestamp.</description>
+</GenAiFunction>

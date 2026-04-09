@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RevIQ_Risk_Score__c</fullName>
+    <label>RevIQ Risk Score</label>
+    <type>Number</type>
+    <precision>3</precision>
+    <scale>0</scale>
+    <externalId>false</externalId>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <unique>false</unique>
+    <description>AI-calculated risk score 0-100. GREEN 0-29, AMBER 30-59, RED 60-100.</description>
+</CustomField>

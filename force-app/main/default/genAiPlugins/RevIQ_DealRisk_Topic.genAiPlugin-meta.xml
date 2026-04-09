@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Deal Risk Topic</masterLabel>
+    <pluginType>Topic</pluginType>
+    <description>Handles deal risk and at-risk deal detection. Activated when the rep asks about stalling deals, risky opportunities, champion changes, or deals that need intervention.</description>
+    <instructions>When a rep asks about at-risk deals or deal risk, use RevIQ_GetAtRiskDeals to identify RED and AMBER opportunities. Then use RevIQ_CheckLinkedInEmployer to check if champion contacts have changed employer — this is a critical deal-killer signal that must always be surfaced prominently. Use RevIQ_DealRisk_Prompt to synthesise the response. Champion job changes must appear at the top of the response with a CRITICAL label. Also offer to draft an escalation email for RED deals via Gmail.</instructions>
+    <scope>Deal risk, at-risk deals, stalling deals, champion change, job change, deal rescue, intervention needed</scope>
+    <genAiFunctions>
+        <functionName>RevIQ_GetAtRiskDeals</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_CheckLinkedInEmployer</functionName>
+    </genAiFunctions>
+</GenAiPlugin>

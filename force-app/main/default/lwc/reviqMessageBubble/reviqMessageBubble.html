@@ -1,0 +1,52 @@
+<template>
+    <div class={bubbleWrapClass}>
+        <!-- Agent avatar for agent messages -->
+        <template if:true={isAgent}>
+            <div class="reviq-bubble__avatar">
+                <lightning-icon icon-name="utility:einstein" size="x-small" alternative-text="RevIQ"></lightning-icon>
+            </div>
+        </template>
+
+        <div class="reviq-bubble__content">
+            <!-- Text message -->
+            <template if:true={message.text}>
+                <div class={bubbleClass}>
+                    <p class="reviq-bubble__text">{message.text}</p>
+
+                    <!-- Source badges -->
+                    <template if:true={hasSources}>
+                        <div class="reviq-bubble__sources">
+                            <template for:each={message.sources} for:item="source">
+                                <span key={source} class="reviq-source-badge">{source}</span>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Deal cards rendered inside chat -->
+            <template if:true={hasDealCards}>
+                <div class="reviq-bubble__cards">
+                    <template for:each={message.dealCards} for:item="deal">
+                        <c-reviq-deal-card key={deal.opportunityId} deal={deal}></c-reviq-deal-card>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Calendar slots -->
+            <template if:true={hasSlots}>
+                <div class="reviq-bubble__slots">
+                    <p class="reviq-bubble__slots-title">Available meeting slots:</p>
+                    <template for:each={message.availableSlots} for:item="slot">
+                        <button key={slot.displayLabel} class="reviq-slot-btn" onclick={handleSchedule} data-slot={slot.displayLabel}>
+                            {slot.displayLabel}
+                        </button>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <!-- Timestamp -->
+        <div class="reviq-bubble__time">{formattedTime}</div>
+    </div>
+</template>

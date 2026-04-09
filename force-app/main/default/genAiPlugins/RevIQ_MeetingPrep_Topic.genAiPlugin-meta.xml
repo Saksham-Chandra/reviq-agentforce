@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Meeting Prep Topic</masterLabel>
+    <pluginType>Topic</pluginType>
+    <description>Handles all meeting preparation requests. Activated when the rep mentions "prep", "meeting", "call", or an account name in the context of getting ready for a conversation. Pulls data from Salesforce, Gmail, Gemini Notes, Slack, and Google Calendar in parallel.</description>
+    <instructions>When a rep asks you to prepare them for a meeting or call with a specific account, use the RevIQ_GetAccountSnapshot, RevIQ_SearchGmail, RevIQ_GetGeminiNotes, RevIQ_SearchSlack, and RevIQ_GetCalendarSlots functions to gather data. Then synthesise a structured meeting brief using the RevIQ_MeetingPrep_Prompt template. Always show available meeting slots at the end and offer to create a calendar event. If the rep is on an Account or Opportunity page, automatically use that record's account for context.</instructions>
+    <scope>Meeting preparation, call preparation, account research, contact briefing, availability checking, meeting scheduling</scope>
+    <genAiFunctions>
+        <functionName>RevIQ_GetAccountSnapshot</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_SearchGmail</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_GetGeminiNotes</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_SearchSlack</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_GetCalendarSlots</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>RevIQ_CreateCalendarEvent</functionName>
+    </genAiFunctions>
+</GenAiPlugin>

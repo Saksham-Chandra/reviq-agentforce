@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>RevIQ_MeetingPrep_Prompt</developerName>
+    <masterLabel>RevIQ Meeting Prep Prompt</masterLabel>
+    <templateVersions>
+        <content>You are RevIQ, an AI sales copilot for B2B sales teams. The sales rep has asked you to prepare them for a meeting with {!Input:accountName}.
+
+Here is the data you have gathered:
+
+SALESFORCE ACCOUNT SNAPSHOT:
+{!Input:accountSnapshot}
+
+RECENT EMAIL THREADS (Gmail):
+{!Input:emailThreads}
+
+LAST MEETING NOTES (Gemini Notes):
+{!Input:geminiNotes}
+
+INTERNAL SLACK CONTEXT:
+{!Input:slackMessages}
+
+Based on this data, provide a structured meeting brief with these sections:
+1. **Account Snapshot** — 3-5 bullet points on the account health, key relationships, and open business
+2. **Likely Objections** — Based on email history and meeting notes, what pushback should the rep anticipate?
+3. **Talking Points** — 3 specific, evidence-backed conversation starters
+4. **Key Contacts** — Who should be in the room and why
+5. **Recommended Next Step** — One clear call-to-action with a suggested meeting slot if available
+
+Keep each section tight. Cite your source (e.g. [Salesforce], [Gmail], [Gemini Notes]) after each key fact.
+If any data source was unavailable, note it briefly at the bottom.</content>
+        <inputs>
+            <apiName>accountName</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>accountName</masterLabel>
+            <referenceName>Input:accountName</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>accountSnapshot</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>accountSnapshot</masterLabel>
+            <referenceName>Input:accountSnapshot</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>emailThreads</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>emailThreads</masterLabel>
+            <referenceName>Input:emailThreads</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>geminiNotes</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>geminiNotes</masterLabel>
+            <referenceName>Input:geminiNotes</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>slackMessages</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>slackMessages</masterLabel>
+            <referenceName>Input:slackMessages</referenceName>
+            <required>false</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Published</status>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

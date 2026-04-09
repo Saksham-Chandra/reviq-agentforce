@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RevIQ_Coaching_Log__c</fullName>
+    <label>RevIQ Coaching Log</label>
+    <pluralLabel>RevIQ Coaching Logs</pluralLabel>
+    <nameField>
+        <label>Coaching Log Name</label>
+        <type>AutoNumber</type>
+        <displayFormat>COACH-{00000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <description>Tracks rep coaching sessions initiated via the RevIQ agent for analytics and follow-up.</description>
+</CustomObject>

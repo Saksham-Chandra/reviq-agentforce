@@ -1,0 +1,69 @@
+<template>
+    <div class={panelClass}>
+        <!-- Header -->
+        <div class="reviq-header" onclick={togglePanel}>
+            <div class="reviq-header__left">
+                <div class="reviq-header__avatar">
+                    <lightning-icon icon-name="utility:einstein" size="x-small" alternative-text="RevIQ"></lightning-icon>
+                </div>
+                <div>
+                    <p class="reviq-header__title">RevIQ</p>
+                    <p class="reviq-header__sub">Revenue Intelligence Copilot</p>
+                </div>
+            </div>
+            <lightning-button-icon
+                icon-name={toggleIcon}
+                alternative-text="Toggle"
+                variant="bare"
+                class="reviq-header__toggle">
+            </lightning-button-icon>
+        </div>
+
+        <!-- Body (shown when open) -->
+        <template if:true={isOpen}>
+            <!-- Quick action chips -->
+            <c-reviq-quick-actions
+                context-type={contextType}
+                onquickaction={handleQuickAction}>
+            </c-reviq-quick-actions>
+
+            <!-- Messages area -->
+            <div class="reviq-messages" lwc:ref="messageContainer">
+                <template for:each={messages} for:item="msg">
+                    <c-reviq-message-bubble
+                        key={msg.id}
+                        message={msg}
+                        onschedulemeeting={handleScheduleMeeting}
+                        ondraftemail={handleDraftEmail}>
+                    </c-reviq-message-bubble>
+                </template>
+
+                <!-- Typing indicator -->
+                <template if:true={isTyping}>
+                    <c-reviq-typing-indicator></c-reviq-typing-indicator>
+                </template>
+            </div>
+
+            <!-- Input area -->
+            <div class="reviq-input-area">
+                <lightning-textarea
+                    value={inputText}
+                    placeholder="Ask RevIQ anything..."
+                    max-length="500"
+                    rows="2"
+                    onchange={handleInputChange}
+                    onkeydown={handleKeyDown}
+                    class="reviq-input">
+                </lightning-textarea>
+                <lightning-button-icon
+                    icon-name="utility:send"
+                    alternative-text="Send"
+                    variant="brand"
+                    onclick={handleSend}
+                    disabled={isSending}
+                    class="reviq-send-btn">
+                </lightning-button-icon>
+            </div>
+        </template>
+    </div>
+</template>

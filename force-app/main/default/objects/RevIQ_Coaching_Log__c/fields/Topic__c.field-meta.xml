@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Topic__c</fullName>
+    <label>Topic</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Pricing Objection</fullName><default>false</default></value>
+            <value><fullName>Champion Change</fullName><default>false</default></value>
+            <value><fullName>Competition</fullName><default>false</default></value>
+            <value><fullName>Procurement</fullName><default>false</default></value>
+            <value><fullName>Technical</fullName><default>false</default></value>
+            <value><fullName>Other</fullName><default>true</default></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

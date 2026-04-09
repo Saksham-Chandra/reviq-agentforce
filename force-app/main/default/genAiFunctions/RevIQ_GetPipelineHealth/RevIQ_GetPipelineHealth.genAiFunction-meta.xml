@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>RevIQ Get Pipeline Health</masterLabel>
+    <description>Retrieves all open opportunities for the current user with risk scores, deal card data, and pipeline totals broken down by RED/AMBER/GREEN tier.</description>
+</GenAiFunction>

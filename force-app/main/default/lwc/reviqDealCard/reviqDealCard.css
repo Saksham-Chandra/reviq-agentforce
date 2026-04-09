@@ -1,0 +1,43 @@
+.reviq-deal-card {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    background: #FFFFFF;
+    border-left: 4px solid #E0E0E0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.reviq-deal-card--red { border-left-color: #C23934; }
+.reviq-deal-card--amber { border-left-color: #E8A201; }
+.reviq-deal-card--green { border-left-color: #4CAF50; }
+.reviq-deal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+.reviq-deal__name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #032D60;
+    flex: 1;
+    margin-right: 8px;
+}
+.reviq-deal__meta {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+.reviq-deal__sep { margin: 0 4px; color: #CCC; }
+.reviq-deal__prob-bar-wrap {
+    background: #F0F0F0;
+    border-radius: 3px;
+    height: 6px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+.reviq-deal__prob-label { font-size: 11px; color: #888; margin: 0 0 6px; }
+.reviq-deal__reason { font-size: 12px; color: #444; margin: 4px 0; font-style: italic; }
+.reviq-deal__action { font-size: 12px; color: #032D60; margin: 4px 0; font-weight: 600; }
+.reviq-deal__footer { display: flex; gap: 8px; margin-top: 10px; }
+.reviq-deal__btn--warn { color: #C23934; }
